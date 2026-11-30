@@ -297,7 +297,7 @@ export default function MenuPage() {
               {/* Sección de Promociones vigentes */}
               {filteredPromotions.length > 0 && (
                 <section className="space-y-3">
-                  <h2 className="text-lg font-bold text-gray-900">Promociones</h2>
+                  <h2 className="inline-block bg-white rounded-xl shadow-sm border border-gray-100 px-4 py-1.5 text-lg font-bold text-gray-900">Promociones</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     {filteredPromotions.map((promo) => (
                       <PromotionCard key={promo.id} promotion={promo} />
@@ -337,7 +337,7 @@ export default function MenuPage() {
                 return (
                   <section key={group.category.id}>
                     <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-                      <h2 className="text-lg font-bold text-gray-900">{group.category.name}</h2>
+                      <h2 className="inline-block bg-white rounded-xl shadow-sm border border-gray-100 px-4 py-1.5 text-lg font-bold text-gray-900">{group.category.name}</h2>
                       {canMakeHalfAndHalf && (
                         <button
                           type="button"
@@ -360,9 +360,7 @@ export default function MenuPage() {
             </div>
 
             <div id="pedido" tabIndex={-1} className="lg:col-span-1 scroll-mt-4 focus:outline-none">
-              {/* En pantallas grandes el panel acompaña al scroll y, si es más alto que la ventana, se desplaza por
-                  dentro (así los datos del pedido y el botón siempre se pueden alcanzar). */}
-              <div className="lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:overflow-y-auto lg:-m-1 lg:p-1 space-y-4 lg:space-y-5">
+              <div className="space-y-4 lg:space-y-5">
                 <CartSummary />
                 {storeClosed ? (
                   <div className="bg-white rounded-2xl shadow-md p-6 mt-6">
