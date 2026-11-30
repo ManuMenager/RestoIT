@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { TopBar } from '@/components/TopBar';
 import { ProductCard } from '@/components/ProductCard';
@@ -34,6 +34,23 @@ interface SubmittedOrder {
 }
 
 export default function MenuPage() {
+  // Panel del pedido pegajoso sin scroll propio: si es más alto que la ventana, se ancla por su borde inferior
+  // (top negativo) para que al bajar la página se llegue siempre a los datos y al botón.
+  const stickyPanelRef = useRef<HTMLDivElement>(null);
+  const [stickyTop, setStickyTop] = useState(16);
+  useEffect(() => {
+    const el = stickyPanelRef.current;
+    if (!el) return;
+    const update = () => setStickyTop(Math.min(16, window.innerHeight - el.offsetHeight - 16));
+    update();
+    window.addEventListener('resize', update);
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    observer?.observe(el);
+    return () => {
+      window.removeEventListener('resize', update);
+      observer?.disconnect();
+    };
+  });
   const { clearCart } = useCart();
   const { user, isCustomer } = useAuth();
   const businessHours = useBusinessHours();
@@ -360,7 +377,11 @@ export default function MenuPage() {
             </div>
 
             <div id="pedido" tabIndex={-1} className="lg:col-span-1 scroll-mt-4 focus:outline-none">
-              <div className="space-y-4 lg:space-y-5">
+              <div
+                ref={stickyPanelRef}
+                style={{ top: stickyTop }}
+                className="lg:sticky space-y-4 lg:space-y-5"
+              >
                 <CartSummary />
                 {storeClosed ? (
                   <div className="bg-white rounded-2xl shadow-md p-6 mt-6">
