@@ -193,10 +193,11 @@ export default function MenuPage() {
         ) : (
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 space-y-8">
-              <div>
+              {/* Fondo blanco (igual que la tarjeta de info) para que el título se lea sobre cualquier fondo del menú. */}
+              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 px-5 py-4">
                 <h1 className="text-2xl font-bold text-gray-900">Nuestro menú</h1>
                 <p className="text-sm text-gray-500 mt-1">
-                  Elegí tus productos favoritos y armá tu pedido{storeConfig?.store_name ? ` en ${storeConfig.store_name}` : ''}.
+                  Elegí tus productos y hacé tu pedido{storeConfig?.store_name ? ` en ${storeConfig.store_name}` : ''}.
                 </p>
               </div>
 
